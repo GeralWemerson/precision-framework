@@ -31,3 +31,7 @@ References: original docs/08_LOCAL_AUTHORIZATION_v0.3.2.md, AGENTS.md and runtim
 ## Native CLI smoke (separate Windows job step)
 
 `tests/native_gate_smoke.py` installs a fresh copy inside a temporary directory, initializes an explicitly synthetic fixture through the public CLI, exercises search closure, denial, wrong cycle, stale revision, valid simulated grant consumption and replay rejection in a second search cycle. Failed commands must leave HEAD and the canonical bundle unchanged. `resume.py` must never infer authority. This is a mechanical gate test, not proof of atomicity under power loss, human origin, academic sufficiency or Claude behavior. No real study is created or adopted; no model or API credential is used. Review the CI result before relying on the smoke.
+
+## Extended qualification lab
+
+See [host fidelity lab](../../qualification/README.md). The scope correction is a source-hash-bound, in-memory proposal only, tested separately from the frozen core. The native recovery lab uses explicit fault injection in a disposable installation; its known-gap witness checks actual BEGIN_REVIEW scope equality. Confirm CI before claiming any result. No new factory identity, deployment, or human origin proof is asserted.

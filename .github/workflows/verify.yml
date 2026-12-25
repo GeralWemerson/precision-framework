@@ -61,3 +61,5 @@ jobs:
           exit $LASTEXITCODE
       - name: Native synthetic gate lifecycle (separate disposable installation)
         run: python -B tests/native_gate_smoke.py
+      - name: Native interruption and recovery laboratory
+        run: python -B tests/native_recovery_lab.py
