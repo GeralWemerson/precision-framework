@@ -34,3 +34,5 @@ Hooks are deliberately less capable than the original observational bridge; they
 Run python -B -m unittest discover -s tests -v. Offline tests exercise generated configurations, hook protocol, bounded untrusted input, read-only tool selection, path separation and refusal cases. A passing CI run is not a live Claude test. Next, verify on Windows with the actual CLI: skill discovery, all three agent tool restrictions, native lifecycle events including manual/automatic compact, explicit resume and stale-revision handling, true message-reference capture and single consumption, recovery after interruption, and full evidence fidelity on a synthetic study. Do not use a live study, synthesize after search without authorization, or promote before those gates pass.
 
 Host docs: https://code.claude.com/docs/en/hooks ; https://code.claude.com/docs/en/sub-agents ; https://code.claude.com/docs/en/skills
+
+The Windows CI job also prepares a separate workspace from a verified clean installation, invokes the generated hook scripts with synthetic events, and re-verifies the original installation. This is a native Python smoke test, not an authenticated Claude Code session.
