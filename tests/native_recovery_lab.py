@@ -1,10 +1,13 @@
 """Native failure-injection lab on a disposable verified installation only."""
+import base64
 import copy
 import hashlib
 import json
 from pathlib import Path
 import sys
 import tempfile
+import types
+from unittest.mock import patch
 
 from native_gate_smoke import ROOT, FACTORY, RUN_ID, execute, require, scenario
 
@@ -78,7 +81,28 @@ def lab(install):
         require(load() == result, "replay changed recovered bundle")
         return result
 
-    state = load()["state"]
+    def preserved(bundle):
+        # Hash exact canonical inventory and capture bytes; compare full records,
+        # not just IDs or an empty registry. Scope is limited to these fixtures.
+        registries = bundle["registries"]
+        require(len(registries["sources"]) == 2 and len(registries["evidence"]) == 2
+                and len(registries["issues"]) == 1, "missing nonempty fixture")
+        captures = {}
+        for evidence in registries["evidence"]:
+            ref = evidence["capture"]["artifact_ref"]
+            artifact = bundle["artifacts"][ref]
+            raw = base64.b64decode(artifact["content"], validate=True)
+            require(hashlib.sha256(raw).hexdigest() == artifact["sha256"] ==
+                    evidence["capture"]["sha256"], "capture hash mismatch")
+            require((run / ref).read_bytes() == raw, "capture mirror differs")
+            captures[ref] = artifact
+        return {"sources": registries["sources"], "evidence": registries["evidence"],
+                "issues": registries["issues"], "captures": captures,
+                "open_issue_ids": bundle["state"]["open_issue_ids"]}
+
+    initial = load()
+    baseline = preserved(initial)
+    state = initial["state"]
     require(state["mode"] == "awaiting-synthesis-authorization", "expected synthetic gate")
     auth = authorization(state, "AUTHORIZE_SYNTHESIS", {}, "atomic")
     result = exercise("AUTHORIZE_SYNTHESIS", {"authorization": auth}, "prepared")
@@ -86,6 +110,7 @@ def lab(install):
     require(matches == [{"id": auth["id"], "manifestation": auth,
                          "consumed_by": result["state"]["last_mutation_id"]}], "lost or repeated grant")
     require(result["state"]["mode"] == "synthesis", "recovered gate not released")
+    require(preserved(result) == baseline, "grant recovery lost evidence or source limitations")
     print("PASS: interrupted synthetic grant recovered and consumed exactly once", flush=True)
 
     for fault in ("before_prepare", "contract", "version", "registry", "controls",
@@ -97,6 +122,7 @@ def lab(install):
             require(before["registries"][key] == result["registries"][key],
                     "checkpoint changed preserved registry: " + key)
         require(before["state"]["mode"] == result["state"]["mode"], "checkpoint changed gate/mode")
+        require(preserved(result) == baseline, "checkpoint recovery lost captured evidence")
         print("PASS: checkpoint fault " + fault, flush=True)
 
     # Reachability witness for CQ-06: actual BEGIN_REVIEW requires a boolean
@@ -107,6 +133,37 @@ def lab(install):
              "research_required": True}
     record = authorization(state, "BEGIN_REVIEW", scope, "typed-scope")
     record["operation"]["scope"]["research_required"] = 1
+
+    # Test the strict comparator through the very same native engine path before
+    # the baseline witness. Only the process-local function is replaced; no
+    # factory bytes, captured profile or canonical gate policy are changed.
+    from importlib.util import spec_from_file_location, module_from_spec
+    spec = spec_from_file_location("scope_patch", ROOT / "qualification/scope_patch.py")
+    proposal = module_from_spec(spec)
+    spec.loader.exec_module(proposal)
+    frozen = install / "runtime/scripts/human.py"
+    original = frozen.read_bytes()
+    candidate = types.ModuleType("unqualified_scope_proposal")
+    exec(compile(proposal.proposal(original), "<unqualified scope proposal>", "exec"),
+         candidate.__dict__)
+    before = load()
+    head = (run / "HEAD.json").read_bytes()
+    journals = sorted(p.name for p in (run / "journal").iterdir())
+    with patch.object(engine, "verify_authorization", candidate.verify_authorization):
+        try:
+            engine.mutate(install, run, state["revision"], event="BEGIN_REVIEW",
+                          arguments={"scope": scope, "authorization": record})
+        except ValueError as exc:
+            require("Human authorization operation/base/scope mismatch" in str(exc),
+                    "unexpected proposal rejection: " + str(exc))
+        else:
+            raise AssertionError("strict-scope proposal accepted mismatched manifestation")
+    require(load() == before and (run / "HEAD.json").read_bytes() == head and
+            sorted(p.name for p in (run / "journal").iterdir()) == journals and
+            not engine.pending(run), "proposal rejection changed canonical state")
+    require(frozen.read_bytes() == original, "proposal altered frozen file")
+    print("PASS: same native BEGIN_REVIEW path rejects typed mismatch with in-memory proposal; no mutation", flush=True)
+
     result = engine.mutate(install, run, state["revision"], event="BEGIN_REVIEW",
                            arguments={"scope": scope, "authorization": record})
     require(result["registries"]["reviews"][-1]["scope"]["research_required"] is True,
@@ -115,6 +172,8 @@ def lab(install):
                  ["operation"]["scope"]["research_required"]) is int,
             "manifestation was not the numeric witness")
     resume()
+    require(preserved(result) == baseline, "baseline review lost synthetic captures or issue")
+    print("PASS: nonempty evidence, captures, source limitations and unresolved issue preserved", flush=True)
     print("KNOWN GAP: BEGIN_REVIEW accepted numeric manifestation for boolean scope; "
           "no claim of different semantic action or malicious origin", flush=True)
 

@@ -11,7 +11,7 @@ Scope: source review and synthetic tests against the frozen runtime, not an inde
 | CQ-03 | Preparation verified installation but copied instructions from the checkout. | Render from the separately verified installation. The trusted checkout still supplies the verifier and adapter; review them before execution. |
 | CQ-04 | Malformed, duplicated and nonfinite hook JSON can be ambiguous. | Reject duplicate keys, nonfinite constants, oversized or malformed input; no untrusted text echoed. |
 | CQ-05 | The original human validator checks declared role, digest, operation and consumption, not independent message provenance. | Preserve the original contract; test with synthetic manifestations. No new grant mechanism. |
-| CQ-06 | Dict equality in the frozen validator can alias boolean and numeric values in a free-form nested scope. | Expected-failure regression records the stricter desired property. Actual event reachability/impact not established; separate core review required. No factory modification. |
+| CQ-06 | Dict equality in the frozen validator can alias boolean and numeric values in a free-form nested scope. | Expected-failure regression records the stricter desired property. Native BEGIN_REVIEW representation mismatch confirmed in bfd5e1d CI; semantic/security impact not established; separate core review required. No factory modification. |
 | CQ-07 | Observation and compaction reminders do not establish readiness. | Test original observation with matching metadata, stale revision, pending journal and out-of-tree path. No automatic recovery. |
 
 ## Reproduce without Claude access
@@ -35,3 +35,5 @@ References: original docs/08_LOCAL_AUTHORIZATION_v0.3.2.md, AGENTS.md and runtim
 ## Extended qualification lab
 
 See [host fidelity lab](../../qualification/README.md). The scope correction is a source-hash-bound, in-memory proposal only, tested separately from the frozen core. The native recovery lab uses explicit fault injection in a disposable installation; its known-gap witness checks actual BEGIN_REVIEW scope equality. Confirm CI before claiming any result. No new factory identity, deployment, or human origin proof is asserted.
+
+Follow-up: native smoke now contains two synthetic evidence/source pairs, captured bytes and one unresolved issue. Recovery checks preserve those exact records and captures. An in-memory scope proposal is exercised on the same BEGIN_REVIEW path before the frozen baseline witness. Rejection must not alter HEAD, journal or bundle. See qualification/README.md and the latest Actions results; this is not a new qualified factory.

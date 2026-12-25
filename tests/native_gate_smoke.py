@@ -1,4 +1,5 @@
 """Disposable Windows native CLI smoke: simulated grants, never real authorization."""
+import base64
 import copy
 import hashlib
 import json
@@ -84,6 +85,45 @@ def scenario(installation):
         }
         cli("record.py", "question", *selector,
             "--expected-revision", state["revision"], payload=question)
+        if number == 1:
+            # Nonempty, deliberately synthetic evidence and access limitations.
+            # The contextual question is a mechanical fixture, not an academic claim.
+            operations = []
+            for suffix, access, epistemic, status, observation in (
+                ("a", "full", "data", "confirmed", "SYNTHETIC reading A"),
+                ("b", "partial", "hypothesis", "unconfirmed", "SYNTHETIC alternative B"),
+            ):
+                source = "fixture-source-" + suffix
+                evidence = "fixture-evidence-" + suffix
+                capture = "captures/fixture-" + suffix + ".txt"
+                raw = observation.encode("utf-8")
+                operations.extend([
+                    {"kind": "source", "record": {
+                        "id": source, "title": "SYNTHETIC source " + suffix,
+                        "title_status": "confirmed", "access_status": access,
+                        "source_role": "other", "locator": "synthetic fixture only",
+                        "identity_confirmed": True,
+                        "notes": "Partial access; unresolved alternative" if suffix == "b" else "Complete synthetic fixture"}},
+                    {"kind": "artifact", "path": capture, "content": base64.b64encode(raw).decode("ascii")},
+                    {"kind": "evidence", "record": {
+                        "id": evidence, "source_id": source, "phase": state["phase"],
+                        "question_id": question["id"], "object_type": "other",
+                        "object_ref": "fixture-object", "location": "synthetic line 1",
+                        "observation": observation, "status": status, "epistemic_type": epistemic,
+                        "notes": "Do not collapse alternative into data" if suffix == "b" else "Synthetic only",
+                        "capture": {"artifact_ref": capture, "sha256": hashlib.sha256(raw).hexdigest()}}}
+                ])
+            operations.append({"kind": "issue", "record": {
+                "id": "fixture-open-issue", "question": "SYNTHETIC unresolved alternative",
+                "opened_in_phase": state["phase"], "why_material": "Mechanical retention test only",
+                "status": "open", "evidence_ids": ["fixture-evidence-a", "fixture-evidence-b"]}})
+            cli("mutate.py", *selector, "--expected-revision", bundle()["state"]["revision"],
+                payload=operations)
+            recorded = bundle()
+            require(len(recorded["registries"]["evidence"]) == 2 and
+                    len(recorded["registries"]["sources"]) == 2 and
+                    "fixture-open-issue" in recorded["state"]["open_issue_ids"],
+                    "nonempty fixture was not recorded")
         result = transition("SEARCH_COMPLETE")
         require(result["state"]["mode"] == "awaiting-synthesis-authorization",
                 "search completion bypassed gate")

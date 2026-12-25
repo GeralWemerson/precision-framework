@@ -23,3 +23,7 @@ Use identical synthetic input and isolated fresh runs, pinned host/model version
 ## CI and limitations
 
 The native laboratory calls the original runtime's fault-injection parameter; it explicitly distinguishes a pending transaction, a pre-intent failure and a committed operation whose response was lost. It verifies recovered identity, ledger stability, explicit resume, and rejection of stale revision. It does not test physical power-loss durability, concurrent hostile writers, every possible error path or model behavior. Consult actual CI logs before accepting a result.
+
+## Verified baseline and follow-up
+
+Commit `bfd5e1d` completed both push and PR Actions successfully ([Windows recovery evidence](https://github.com/GeralWemerson/precision-framework/actions/runs/51813955955)): 47 unittest cases, 46 passed and one expected failure; all ten injected interruption points passed, and the native BEGIN_REVIEW witness confirmed the boolean/integer binding mismatch. This establishes reachability of the representation mismatch, not an authorization bypass or malicious origin. The follow-up revision strengthens the native fixture with nonempty evidence, source-access restrictions, exact captured bytes and an open issue; it compares baseline acceptance with strict-proposal rejection in the same engine path before journal creation. These new checks require their own CI result. The proposal remains process-local and unqualified; historical profiles and the public factory are unchanged.
