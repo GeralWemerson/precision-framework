@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:precision-codex-native:decision:0.1",
+  "title": "Exegetical Decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "phase",
+    "decision_type",
+    "statement",
+    "basis_evidence_ids",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "phase": {
+      "enum": [
+        "gating",
+        "phase-1",
+        "phase-2",
+        "phase-3",
+        "phase-4",
+        "phase-5",
+        "phase-6"
+      ]
+    },
+    "decision_type": {
+      "enum": [
+        "scope",
+        "working-text",
+        "textual-adjudication",
+        "historical",
+        "lexical",
+        "morphological",
+        "syntactic",
+        "rhetorical",
+        "intertextual",
+        "synthesis",
+        "audit-correction",
+        "other"
+      ]
+    },
+    "statement": {
+      "type": "string"
+    },
+    "basis_evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "alternative_decision_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        "indeterminate",
+        "not-expressed"
+      ]
+    },
+    "status": {
+      "enum": [
+        "provisional",
+        "adopted",
+        "superseded",
+        "indeterminate"
+      ]
+    },
+    "supersedes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "downstream_claim_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:precision-codex-native:source:0.1",
+  "title": "Source Registry Entry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title_status",
+    "access_status",
+    "source_role",
+    "locator"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "title_status": {
+      "enum": [
+        "confirmed",
+        "unconfirmed",
+        "not-applicable"
+      ]
+    },
+    "authors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "doi": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
+    },
+    "edition": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_role": {
+      "enum": [
+        "primary-text",
+        "critical-edition",
+        "manuscript-repository",
+        "corpus",
+        "lexicon",
+        "peer-reviewed",
+        "monograph",
+        "technical-commentary",
+        "thesis",
+        "institutional",
+        "preprint",
+        "discovery-only",
+        "reception-history",
+        "other"
+      ]
+    },
+    "access_status": {
+      "enum": [
+        "full",
+        "partial",
+        "snippet",
+        "metadata-only",
+        "unavailable"
+      ]
+    },
+    "locator": {
+      "type": "string",
+      "minLength": 1
+    },
+    "identity_confirmed": {
+      "type": "boolean",
+      "default": false
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "retrieved_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    }
+  }
+}

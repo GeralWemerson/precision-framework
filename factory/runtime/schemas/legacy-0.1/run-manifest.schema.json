@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:precision-codex-native:run-manifest:0.1",
+  "title": "Run Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "created_at",
+    "protocol",
+    "passage"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "protocol": {
+      "const": "precision-codex-native"
+    },
+    "passage": {
+      "type": "string"
+    },
+    "user_focus": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "legacy_baseline": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        null,
+        "4.2",
+        "1.0.1"
+      ]
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

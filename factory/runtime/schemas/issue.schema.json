@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:precision-codex-native:issue:0.1",
+  "title": "Open Material Issue",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "question",
+    "opened_in_phase",
+    "why_material",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "question": {
+      "type": "string"
+    },
+    "opened_in_phase": {
+      "enum": [
+        "gating",
+        "phase-1",
+        "phase-2",
+        "phase-3",
+        "phase-4",
+        "phase-5",
+        "phase-6"
+      ]
+    },
+    "why_material": {
+      "type": "string"
+    },
+    "blocks_claim_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "status": {
+      "enum": [
+        "open",
+        "adjudicated",
+        "downgraded-with-reason",
+        "indeterminate",
+        "irrelevant-to-dependent-claim"
+      ]
+    },
+    "resolution": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "resolved_in_phase": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "decision_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "disposition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "resolved",
+            "calibrated",
+            "transport",
+            "adjudicated",
+            "waived",
+            "indeterminate",
+            "limited",
+            "low-risk",
+            "represented",
+            "consolidated",
+            "duplicate",
+            "non-pertinent"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "decision_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "responsible_phase": {
+          "enum": [
+            "gating",
+            "phase-1",
+            "phase-2",
+            "phase-3",
+            "phase-4",
+            "phase-5",
+            "phase-6"
+          ]
+        },
+        "restrictions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "reassessment_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "reason",
+        "restrictions"
+      ]
+    }
+  }
+}

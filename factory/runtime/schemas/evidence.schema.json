@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:precision-codex-native:evidence:0.1",
+  "title": "Evidence Ledger Entry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "source_id",
+    "phase",
+    "question_id",
+    "object_type",
+    "object_ref",
+    "observation",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "phase": {
+      "enum": [
+        "gating",
+        "phase-1",
+        "phase-2",
+        "phase-3",
+        "phase-4",
+        "phase-5",
+        "phase-6"
+      ]
+    },
+    "question_id": {
+      "type": "string"
+    },
+    "object_type": {
+      "enum": [
+        "textual-reading",
+        "manuscript-attestation",
+        "lexical",
+        "morphological",
+        "syntactic",
+        "historical",
+        "literary",
+        "rhetorical",
+        "intertextual",
+        "cultural",
+        "bibliographic",
+        "other"
+      ]
+    },
+    "object_ref": {
+      "type": "string"
+    },
+    "location": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "observation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "confirmed",
+        "partially-confirmed",
+        "unconfirmed",
+        "contradicted",
+        "superseded"
+      ]
+    },
+    "epistemic_type": {
+      "enum": [
+        "data",
+        "inference",
+        "hypothesis"
+      ]
+    },
+    "supports_claim_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "contradicts_claim_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "candidate_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "supersedes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "capture": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "artifact_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "artifact_ref",
+        "sha256"
+      ]
+    }
+  }
+}

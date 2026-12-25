@@ -1,0 +1,37 @@
+name: Verify frozen factory
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -B -m unittest discover -s tests -v
+  windows-native:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.0'
+          architecture: x64
+      - run: python -B -m unittest discover -s tests -v
+      - name: Verify original factory and candidate in a clean install
+        shell: pwsh
+        run: |
+          $Expected = (Get-Content factory/DISTRIBUTION_IDENTITY.json -Raw | ConvertFrom-Json).distribution_id
+          $Target = Join-Path $env:RUNNER_TEMP 'precision-clean-install'
+          python -B factory/distribution/verify.py --root factory --expect-id $Expected
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B factory/distribution/install.py --source-dir factory --target $Target --expect-id $Expected
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Set-Location $Target
+          python -B runtime/scripts/verify_installation.py
+          exit $LASTEXITCODE

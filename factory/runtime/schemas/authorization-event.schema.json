@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:precision:0.2:authorization-event.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "consumed_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "manifestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "human_role": {
+          "enum": [
+            "user",
+            "assistant",
+            "auxiliary"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message_sha256": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision": {
+          "enum": [
+            "grant",
+            "deny",
+            "ambiguous",
+            "revoked"
+          ]
+        },
+        "operation": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "run_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "event": {
+              "type": "string",
+              "minLength": 1
+            },
+            "phase": {
+              "enum": [
+                "gating",
+                "phase-1",
+                "phase-2",
+                "phase-3",
+                "phase-4",
+                "phase-5",
+                "phase-6",
+                "complete"
+              ]
+            },
+            "base_revision": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "cycle_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "scope": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "required": [
+            "run_id",
+            "event",
+            "phase",
+            "base_revision",
+            "cycle_id",
+            "scope"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "source_ref",
+        "human_role",
+        "message",
+        "message_sha256",
+        "decision",
+        "operation"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "manifestation",
+    "consumed_by"
+  ]
+}

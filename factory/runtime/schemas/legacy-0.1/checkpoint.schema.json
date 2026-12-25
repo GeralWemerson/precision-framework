@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:precision-codex-native:checkpoint:0.1",
+  "title": "Human-readable Phase Checkpoint",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "run_id",
+    "phase_completed",
+    "material_decision_ids",
+    "open_issue_ids",
+    "next_step"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "phase_completed": {
+      "type": "string"
+    },
+    "material_decision_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "open_issue_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "next_step": {
+      "type": "string"
+    },
+    "authorization_required": {
+      "type": "boolean"
+    },
+    "rendered_summary": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

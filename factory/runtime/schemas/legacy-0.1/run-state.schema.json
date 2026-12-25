@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:precision-codex-native:run-state:0.1",
+  "title": "Precision Codex-Native Run State",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "passage",
+    "phase",
+    "mode",
+    "status",
+    "revision",
+    "awaiting_authorization",
+    "open_issue_ids",
+    "material_candidate_ids"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "passage": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "enum": [
+        "gating",
+        "phase-1",
+        "phase-2",
+        "phase-3",
+        "phase-4",
+        "phase-5",
+        "phase-6",
+        "complete"
+      ]
+    },
+    "mode": {
+      "enum": [
+        "phase-entry",
+        "search",
+        "awaiting-synthesis-authorization",
+        "synthesis",
+        "awaiting-phase-authorization",
+        "audit",
+        "complete"
+      ]
+    },
+    "status": {
+      "enum": [
+        "active",
+        "paused",
+        "blocked",
+        "complete"
+      ]
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "awaiting_authorization": {
+      "type": "boolean"
+    },
+    "authorization_kind": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        null,
+        "synthesis",
+        "next-phase",
+        "audit"
+      ]
+    },
+    "return_context": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "phase": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "working_text_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "open_issue_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "material_candidate_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "active_research_question_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "default": []
+    },
+    "last_checkpoint_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "last_snapshot_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "updated_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "research_required": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  }
+}

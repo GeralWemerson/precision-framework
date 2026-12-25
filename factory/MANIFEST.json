@@ -1,0 +1,94 @@
+{
+  "architecture": [
+    "minimal skill router",
+    "progressive phase references",
+    "durable canonical run state",
+    "evidence/candidate/issue/decision/claim registries",
+    "academic coverage registry and deterministic search-closure gate",
+    "functional academic source router with selective citation snowballing",
+    "adversarial research before saturation when materially applicable",
+    "deterministic validators",
+    "explicit human authorization events",
+    "bounded read-only subagents",
+    "defensive SessionStart and PreCompact hooks",
+    "27 regression eval specifications",
+    "single journaled canonical mutation service",
+    "mandatory dependency-free structural validation",
+    "explicit local conversation authorization with operation binding and single consumption",
+    "recoverable per-revision contract profiles",
+    "operational eligibility and dependency review",
+    "isolated behavioral runtime scenarios with calibrated eval reports",
+    "recoverable initialization with sealed staging authority",
+    "preflighted atomic contract adoption",
+    "current publication scope and complete eligibility",
+    "distinct canonical state, primary analytical publication and conversational handoff"
+  ],
+  "audit_followup": {
+    "findings": [
+      "ACH-01",
+      "ACH-02",
+      "ACH-05",
+      "ACH-06",
+      "ACH-12"
+    ],
+    "real_contract_adoption": false,
+    "reference": "docs/10_AUDIT_FOLLOWUP_20261020.md",
+    "scope": "Declared restrictions, selective review propagation, existing scoped maintenance and reserved adjudication boundaries; OPS2 hooks/lock/R retirement preserved",
+    "study_compatibility": "Not evaluated for this new profile"
+  },
+  "backup_rollback_reference": "BACKUP_ROLLBACK.md",
+  "installation_reference": "INSTALLATION.md",
+  "lineage": {
+    "CLI_A_profile": "47db6051449bd1a7ca8f0d152d12ecbaa3b0d066f175574beecfdbb2ae017dae",
+    "F01_parent_compatibility": "HARD1-73bd5f9e8f382d18d505fc83869f2b7056cc8fbb9aaea2093539d64c232628b9",
+    "F01_parent_distribution": "DIST1-222cc673620e3114c974fc3469600f547c07df46a36206606684cd742a0d23af",
+    "F01_parent_version": "0.3.8-HARD-CLI-A-isolated-rc2",
+    "OPS01_parent_version": "0.3.8-HARD-CLI-A-isolated-rc3-F01",
+    "OPS01_rc1_parent_version": "0.3.9-HARD-CLI-OPS01-rc1",
+    "audit_parent_OPS2_candidate": "HARD1-be33b189e1550eddb34283452848fff54d3aeabcad6ec7df5ba3450d83982c0d",
+    "audit_parent_OPS2_profile": "b746bb94f9c51f75efd32b8522ce74d2ff4b756ff0874fda13a16abd82bf86b2",
+    "base_version": "0.3.7-R-performance-MAC-isolated",
+    "parent_rc1_candidate": "HARD1-6b7417d500ee59916308f9e662a21c922aa1708e86e138c73c8f39a112ffb102"
+  },
+  "name": "precision-codex-native-prototype",
+  "operational_reference": "RUNBOOK_EXPLICIT.md",
+  "operational_remediation": {
+    "adopted": false,
+    "finding": "OPS-01",
+    "report": "engineering/ops2/REPORT.md",
+    "scope": "Bounded observational hooks, original native lock diagnostics, integral canonical validation; retired R removed"
+  },
+  "relationship_to_legacy": "independent third system; Precision 4.2 and 1.0.1 remain intact",
+  "remediation": {
+    "finding": "F-01",
+    "qualification": "Local Windows x64 CPython 3.14.0 tests; historical engineering suite unavailable; no automatic run migration or contract adoption",
+    "report": "engineering/f01/REPORT.md",
+    "scope": "Alternative decision reference integrity and review propagation; alternatives are not positive foundations"
+  },
+  "status": "hook-json-candidate-delimited-qualification-no-study-adoption",
+  "version": "0.3.12-HARD-CLI-HOOKJSON01-rc1",
+  "history_optimization": {
+    "reference": "CANDIDATE_RELEASE.md",
+    "combination": [
+      "strict-byte-json-reader",
+      "operation-local-exact-image-witness-with-semantic-fallback",
+      "prefix-set-path-checks"
+    ],
+    "publication_flow": "unchanged two full validations and existing writer admission",
+    "methodological_change": false,
+    "study_adoption": false,
+    "historical_suite_available": false
+  },
+  "hook_transport": {
+    "finding": "HOOKJSON01",
+    "codex_cli": "0.163.0",
+    "functional_files": [
+      "runtime/scripts/hook_bridge.py"
+    ],
+    "bridge_sha256": "a6d1884f9f913d789d356b69c6ebb78ad2afb7bb35ba10af0c292cdad1b29602",
+    "test_inputs_sha256": "e0bb3654fe4bef8222ec23bfb7713d0b147ec412a1937b9a6773cead41763357",
+    "scope": "Only the hook output JSON envelope; engine, schemas, gates, authorization and performance behavior unchanged",
+    "qualification": "Reused laboratory evidence plus directed final-byte checks; historical suite absent",
+    "study_adoption": false
+  }
+}

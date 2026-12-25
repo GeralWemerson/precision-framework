@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:precision:0.2:question.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "enum": [
+        "gating",
+        "phase-1",
+        "phase-2",
+        "phase-3",
+        "phase-4",
+        "phase-5",
+        "phase-6"
+      ]
+    },
+    "cycle_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "materiality": {
+      "enum": [
+        "material",
+        "uncertain",
+        "non-material"
+      ]
+    },
+    "status": {
+      "enum": [
+        "open",
+        "closed",
+        "limited",
+        "downgraded"
+      ]
+    },
+    "coverage_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "disposition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "resolved",
+            "calibrated",
+            "transport",
+            "adjudicated",
+            "waived",
+            "indeterminate",
+            "limited",
+            "low-risk",
+            "represented",
+            "consolidated",
+            "duplicate",
+            "non-pertinent"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "decision_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "responsible_phase": {
+          "enum": [
+            "gating",
+            "phase-1",
+            "phase-2",
+            "phase-3",
+            "phase-4",
+            "phase-5",
+            "phase-6"
+          ]
+        },
+        "restrictions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "reassessment_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "reason",
+        "restrictions"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "external",
+        "context"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "question",
+    "phase",
+    "cycle_id",
+    "materiality",
+    "status",
+    "coverage_ids",
+    "kind"
+  ]
+}

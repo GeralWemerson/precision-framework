@@ -1,0 +1,361 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://precision.local/schemas/academic-coverage.schema.json",
+  "title": "Precision Academic Coverage Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "question_id",
+    "phase",
+    "question",
+    "question_type",
+    "status",
+    "source_families",
+    "positions",
+    "snowballing",
+    "adversarial_search",
+    "discriminating_sufficiency",
+    "academic_coverage_sufficiency",
+    "unresolved_material_gaps",
+    "saturation_status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "question_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "enum": [
+        "gating",
+        "phase-1",
+        "phase-2",
+        "phase-3",
+        "phase-4",
+        "phase-5",
+        "phase-6"
+      ]
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1
+    },
+    "question_type": {
+      "enum": [
+        "textual",
+        "lexical-semantic",
+        "grammatical-syntactic",
+        "historical-cultural",
+        "literary-rhetorical",
+        "intertextual",
+        "theological-reception",
+        "scholarly-landscape",
+        "mixed"
+      ]
+    },
+    "status": {
+      "enum": [
+        "active",
+        "closed",
+        "downgraded",
+        "limited"
+      ]
+    },
+    "source_families": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "family",
+          "status"
+        ],
+        "properties": {
+          "family": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "not-started",
+              "searched",
+              "represented",
+              "not-applicable",
+              "limited"
+            ]
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true,
+            "default": []
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "positions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "position_id",
+          "label",
+          "materiality",
+          "coverage_status"
+        ],
+        "properties": {
+          "position_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "materiality": {
+            "enum": [
+              "material",
+              "non-material",
+              "uncertain"
+            ]
+          },
+          "coverage_status": {
+            "enum": [
+              "discovered",
+              "represented",
+              "downgraded",
+              "indeterminate",
+              "unavailable"
+            ]
+          },
+          "representative_source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true,
+            "default": []
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true,
+            "default": []
+          },
+          "lineage_notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "snowballing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "backward",
+        "forward"
+      ],
+      "properties": {
+        "backward": {
+          "$ref": "#/$defs/searchAction"
+        },
+        "forward": {
+          "$ref": "#/$defs/searchAction"
+        }
+      }
+    },
+    "adversarial_search": {
+      "$ref": "#/$defs/searchAction"
+    },
+    "discriminating_sufficiency": {
+      "$ref": "#/$defs/sufficiency"
+    },
+    "academic_coverage_sufficiency": {
+      "$ref": "#/$defs/sufficiency"
+    },
+    "unresolved_material_gaps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "saturation_status": {
+      "enum": [
+        "not-eligible",
+        "eligible",
+        "limited"
+      ]
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "disposition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "resolved",
+            "calibrated",
+            "transport",
+            "adjudicated",
+            "waived",
+            "indeterminate",
+            "limited",
+            "low-risk",
+            "represented",
+            "consolidated",
+            "duplicate",
+            "non-pertinent"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "decision_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "responsible_phase": {
+          "enum": [
+            "gating",
+            "phase-1",
+            "phase-2",
+            "phase-3",
+            "phase-4",
+            "phase-5",
+            "phase-6"
+          ]
+        },
+        "restrictions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "reassessment_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "reason",
+        "restrictions"
+      ]
+    },
+    "restrictions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    }
+  },
+  "$defs": {
+    "searchAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "not-started",
+            "performed",
+            "not-applicable",
+            "limited"
+          ]
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "default": []
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "default": []
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "sufficiency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "reason"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "not-met",
+            "met",
+            "limited"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

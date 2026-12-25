@@ -1,0 +1,16 @@
+{
+  "version": "0.3.12-HARD-CLI-HOOKJSON01-rc1",
+  "parent_version": "0.3.11-HARD-CLI-HISTORY01-rc1",
+  "parent_candidate_id": "HARD1-835fdcc468b51c35d2d24bba1c5abf45a0ede2e07053c11a4d9c3e219c792d03",
+  "parent_distribution_id": "DIST1-c682ce2a208621615458689bfa044382f902b94dd16dc92b6bcf3bc0c04bd071",
+  "parent_profile_id": "c0a3ed9aeee30b6a9c162913f1ad4ef3ff38e9ed039c6409db1daddf1cc4af39",
+  "lab_combined_candidate_id": "HARD1-3c5dbe35139d001b563dbf3eee3a2908fb3bb5c2ddd733eaae04958c7bb2477f",
+  "engine_sha256": "964db5fd7e910b87b369b5e59ef977cc23a73bab1b4d9d8b716cdc9cf7618a15",
+  "authority_or_canonical_state_inherited": false,
+  "hook_transport": {
+    "finding": "HOOKJSON01",
+    "bridge_sha256": "a6d1884f9f913d789d356b69c6ebb78ad2afb7bb35ba10af0c292cdad1b29602",
+    "test_inputs_sha256": "e0bb3654fe4bef8222ec23bfb7713d0b147ec412a1937b9a6773cead41763357",
+    "engine_unchanged": true
+  }
+}

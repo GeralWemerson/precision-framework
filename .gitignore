@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.pem
+*.key
+factory/runs/
+factory/.r-authority/
+factory/deliveries/
+factory/.scratch/
+factory/logs/
+factory/.git/

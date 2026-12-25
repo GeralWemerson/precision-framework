@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:precision-codex-native:candidate:0.1",
+  "title": "Textual Candidate Registry Entry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "passage_location",
+    "source_evidence_ids",
+    "observed_readings",
+    "phenomenon_type",
+    "materiality_status",
+    "adjudication_status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "passage_location": {
+      "type": "string"
+    },
+    "source_evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "observed_readings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "reading_id",
+          "form"
+        ],
+        "properties": {
+          "reading_id": {
+            "type": "string"
+          },
+          "form": {
+            "type": "string"
+          },
+          "attestation_evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "phenomenon_type": {
+      "enum": [
+        "manuscript-variant",
+        "editorial-punctuation-segmentation",
+        "orthographic",
+        "adjacent-passage",
+        "other"
+      ]
+    },
+    "materiality_status": {
+      "enum": [
+        "untested",
+        "material",
+        "low-risk-after-effect-test",
+        "duplicate-or-equivalent",
+        "unconfirmed",
+        "adjacent-or-not-pertinent",
+        "indeterminate"
+      ]
+    },
+    "materiality_basis": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "adjudication_status": {
+      "enum": [
+        "not-started",
+        "in-progress",
+        "adjudicated",
+        "indeterminate",
+        "limited-by-access",
+        "not-required"
+      ]
+    },
+    "preferred_reading_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "residual_reading_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "downstream_dependency_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "reopened_from": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "disposition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "resolved",
+            "calibrated",
+            "transport",
+            "adjudicated",
+            "waived",
+            "indeterminate",
+            "limited",
+            "low-risk",
+            "represented",
+            "consolidated",
+            "duplicate",
+            "non-pertinent"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "decision_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "responsible_phase": {
+          "enum": [
+            "gating",
+            "phase-1",
+            "phase-2",
+            "phase-3",
+            "phase-4",
+            "phase-5",
+            "phase-6"
+          ]
+        },
+        "restrictions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "reassessment_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "reason",
+        "restrictions"
+      ]
+    },
+    "effect_test_ref": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

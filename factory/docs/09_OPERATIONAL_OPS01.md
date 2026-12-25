@@ -1,0 +1,17 @@
+# OPS-01 — responsabilidade operacional
+
+A versão 0.3.9-HARD-CLI-OPS01-rc2 preserva F-01 e todos os invariantes metodológicos. Mantém os hooks observacionais revisados e o diagnóstico nativo de lock; aposenta a integração temporária de R. Nenhum gate acadêmico, autorização, schema, validação canônica ou exigência de reancoragem foi relaxado.
+
+SessionStart/PreCompact não validam o run nem produzem pontes/snapshots. Eles publicam observações limitadas e explicitamente não transacionais. Os wrappers definem sys.dont_write_bytecode=True antes dos imports locais, preservando ausência de escrita de cache também no launcher configurado sem -B. Sucesso de transporte/abertura de sessão não estabelece prontidão; erros de observação ficam estruturados e não zero. A ausência de pending numa leitura parcial é inconclusiva. Resume explícito continua obrigatório antes do trabalho dependente; comandos públicos continuam adquirindo lock e validando as condições pertinentes.
+
+Lock: `_locking(_LK_NBLCK)` usa EACCES para violação de lock, conforme Microsoft; EBADF/EINVAL não são contenção. A classificação Windows aceita EACCES somente na aquisição e sem winerror conflitante (None/33). POSIX usa EACCES/EAGAIN na aquisição. Erros de open/mkdir/seek nunca viram writer busy. A exceção original recebe contexto, sem substituição ou supressão de errno/winerror. A escrita prévia no byte protegido foi removida: a API permite bloquear além do EOF. Fonte primária: https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/locking . Qualificação nativa é limitada à plataforma efetivamente testada; testes injetados não a substituem.
+
+R foi aposentado: `validate_trail` chama diretamente o validador integral de todas as versões/journals. Foram retirados dispatch, install/monkeypatch, manutenção pós-commit, provisionamento e o validador de cauda exclusivo de R. `operational.after_load` apresenta somente o resultado da carga integral chamada sob lock. Observação não consulta sidecar nem publica campo `r`. O backup canônico v3 não restaura componentes aposentados. Os bytes anteriores estão preservados em engineering/ops2/prior e nas distribuições históricas.
+
+Coordenação: um operador coordena um comando explícito por run e aguarda resultado. A exclusão do kernel cobre os comandos canônicos. Hooks não participam da fila de writers e não iniciam filhos. Após perda de resposta, os mecanismos existentes de HEAD/história/journal e recovery resolvem a transação; autorização/mutação nunca é repetida automaticamente.
+
+Avaliações atuais: engineering/ops2/tests.py, qualify.py e benchmark.py. F-01 permanece byte a byte. O adaptador da auditoria registra explicitamente a troca do rótulo de estado e da injeção de crash antes pertencente a R; os critérios canônicos permanecem. A suíte histórica e run_checks ausentes não recebem aprovação inventada. Resultados OPS-01 rc1 são históricos, sem sobrescrita. Nenhum ADOPT_CONTRACT é executado nesta continuação.
+
+## HOOKJSON01 — Codex CLI 0.163.0
+
+A versão 0.3.12-HARD-CLI-HOOKJSON01-rc1 ajusta somente o envelope JSON de hook_bridge.py. status, observation e diagnósticos permanecem serializados em systemMessage; SessionStart mantém additionalContext. PreCompact não recebe hookSpecificOutput. Os schemas do host proíbem propriedades extras no nível principal. Códigos de saída, limites, ausência de escrita e validação, gates e reancoragem permanecem. Evidências e ensaios dirigidos: deliveries/hooks-json-20261022; a suíte histórica ausente não é declarada aprovada.

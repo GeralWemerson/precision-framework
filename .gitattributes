@@ -1,0 +1,5 @@
+# Preserve the supplied frozen snapshot, including original line endings.
+factory/** -text -filter
+*.[mM][dD] text eol=lf
+# The final rule takes priority over generic text rules.
+factory/** -text -filter

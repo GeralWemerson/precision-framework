@@ -1,0 +1,12 @@
+{
+  "authority_included": false,
+  "canonical_state_included": false,
+  "distribution_version": "0.3.12-HARD-CLI-HOOKJSON01-rc1",
+  "first_use": "Explicit init_run captures current contracts; explicit resume validates the complete canonical trail; all human gates remain mandatory",
+  "history_included": false,
+  "local_candidate_version": "0.3.12-HARD-CLI-HOOKJSON01-rc1",
+  "qualification": "HOOKJSON01 directed final-byte checks and preserved laboratory evidence; no historical-suite or study-readiness claim",
+  "runs_included": false,
+  "secrets_included": false,
+  "working_copy_note": "Operational transport projection only. Source workspace engineering, historical releases and test data are preserved separately."
+}

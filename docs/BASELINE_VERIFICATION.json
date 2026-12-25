@@ -1,0 +1,17 @@
+{
+  "source_rar_sha256": "11b4dd135b6869a928d69b9891bd5798c26eb59c54e4fc00c2da5f9a9c347fd3",
+  "factory_files_preserved": 109,
+  "catalog_files_verified": 106,
+  "python_files": 32,
+  "schema_files": 31,
+  "distribution_id": "DIST1-8109b5a97c0c886bf561ddc7c7d6040a799d490f24452e81cb3bdb869272c0a6",
+  "candidate_id": "HARD1-7cf10f6be0d577875f70c7e36799744e9b8eac9cd94f09fe067326fd55a86944",
+  "static_tests_passed": 10,
+  "git_round_trip_tests_passed": 10,
+  "verification_environment": "Linux CPython 3.13.5",
+  "native_windows_verification": "not executed; configured in CI",
+  "factory_zip_sha256": "2e04f3a6b78383984f007b069bbf692aa72efda28133c04069ad597fbf8e7945",
+  "factory_zip_name": "PRECISION-factory-0.3.12-HOOKJSON01-rc1.zip",
+  "secret_scan": "pattern scan for common credential and personal path formats; no apparent credentials; not exhaustive",
+  "prepublication_status": "blocked: connector has no repository creation operation; no remote repo available"
+}
