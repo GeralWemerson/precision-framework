@@ -40,6 +40,22 @@ class AdapterTests(unittest.TestCase):
             with self.subTest(raw=raw[:20]), self.assertRaises(ValueError):
                 h.response("SessionStart", raw)
 
+    def test_prompt_event_never_grants_or_echoes(self):
+        for prompt in ("I authorize", "scheduled task", "subagent result", "private-token-123"):
+            raw = json.dumps({"hook_event_name": "UserPromptSubmit", "prompt": prompt,
+                              "session_id": "fake", "source_ref": "forged"}).encode()
+            out = h.response("UserPromptSubmit", raw)
+            self.assertIn("Authorization capture disabled", out)
+            self.assertNotIn(prompt, out)
+            self.assertNotIn("forged", out)
+            self.assertNotIn("source_ref", out)
+
+    def test_duplicate_and_nonfinite_json_rejected(self):
+        for raw in (b'{"hook_event_name":"SessionStart","hook_event_name":"SessionStart"}',
+                    b'{"hook_event_name":"SessionStart","x":NaN}'):
+            with self.assertRaises(ValueError):
+                h.response("SessionStart", raw)
+
     def test_unsupported_hook_event(self):
         with self.assertRaises(ValueError):
             h.response("Stop", b'{"hook_event_name":"Stop"}')
@@ -52,7 +68,8 @@ class AdapterTests(unittest.TestCase):
 
     def test_config_no_auto_permission(self):
         cfg = p.settings("python")
-        self.assertEqual(cfg["permissions"], {"defaultMode": "default"})
+        self.assertEqual(cfg["permissions"], {"defaultMode": "plan", "deny": list(p.DENIED)})
+        self.assertTrue({"Bash", "PowerShell", "Edit", "Write", "mcp__*"}.issubset(cfg["permissions"]["deny"]))
         for event, rules in cfg["hooks"].items():
             self.assertEqual(rules[0]["hooks"][0]["args"][-1], event)
             self.assertEqual(rules[0]["hooks"][0]["timeout"], 5)
@@ -63,7 +80,9 @@ class AdapterTests(unittest.TestCase):
             p.render(stage, stage / "installation path")
             original = (ROOT / "factory/.agents/skills/precision-exegesis/SKILL.md").read_text(encoding="utf-8")
             copied = (stage / ".claude/skills/precision-exegesis/SKILL.md").read_text(encoding="utf-8")
-            self.assertTrue(copied.startswith(original))
+            self.assertIn("disable-model-invocation: true", copied.split("\n---\n", 1)[0])
+            self.assertTrue(copied.endswith(original.split("\n---\n", 1)[1]))
+            self.assertIn("READ-ONLY preview", copied)
             agents = list((stage / ".claude/agents").glob("*.md"))
             self.assertEqual(len(agents), 3)
             for agent in agents:
@@ -72,6 +91,7 @@ class AdapterTests(unittest.TestCase):
                 self.assertIn("permissionMode: plan", text)
             binding = json.loads((stage / "precision-binding.json").read_text())
             self.assertEqual(binding["distribution_id"], p.DIST)
+            self.assertFalse(binding["canonical_mutations"])
             self.assertFalse((stage / "runs").exists())
             self.assertFalse((stage / ".r-authority").exists())
 

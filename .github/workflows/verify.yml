@@ -51,6 +51,10 @@ jobs:
           $Reply = '{"hook_event_name":"PreCompact","trigger":"manual"}' | python -B $Hook PreCompact
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if ($Reply -notmatch 'full preserved evidence') { throw 'Missing compaction reminder' }
+          $Reply = '{"hook_event_name":"UserPromptSubmit","prompt":"synthetic untrusted grant"}' | python -B $Hook UserPromptSubmit
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $Context = ($Reply | ConvertFrom-Json).hookSpecificOutput.additionalContext
+          if ($Context -notmatch 'Authorization capture disabled' -or $Context -match 'synthetic untrusted grant') { throw 'Unexpected prompt-origin handling' }
           if (Test-Path (Join-Path $Target '.claude')) { throw 'Frozen installation modified by adapter' }
           if (Test-Path (Join-Path $Target 'runs')) { throw 'Unexpected study initialization' }
           python -B factory/distribution/verify.py --root $Target --expect-id $Expected
