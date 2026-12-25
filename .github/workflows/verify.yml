@@ -35,3 +35,31 @@ jobs:
           Set-Location $Target
           python -B runtime/scripts/verify_installation.py
           exit $LASTEXITCODE
+      - name: Prepare isolated Claude workspace and smoke-test generated hooks
+        shell: pwsh
+        run: |
+          $Target = Join-Path $env:RUNNER_TEMP 'precision-clean-install'
+          $Workspace = Join-Path $env:RUNNER_TEMP 'precision-claude-workspace'
+          $Expected = (Get-Content factory/DISTRIBUTION_IDENTITY.json -Raw | ConvertFrom-Json).distribution_id
+          python -B adapters/claude-code/prepare.py --installation $Target --workspace $Workspace
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $Hook = Join-Path $Workspace '.claude/precision_hook.py'
+          $Reply = '{"hook_event_name":"SessionStart","source":"startup"}' | python -B $Hook SessionStart
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $Context = ($Reply | ConvertFrom-Json).hookSpecificOutput.additionalContext
+          if ($Context -notmatch 'NOT VALIDATED') { throw 'Unexpected SessionStart context' }
+          $Reply = '{"hook_event_name":"PreCompact","trigger":"manual"}' | python -B $Hook PreCompact
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($Reply -notmatch 'full preserved evidence') { throw 'Missing compaction reminder' }
+          $Reply = '{"hook_event_name":"UserPromptSubmit","prompt":"synthetic untrusted grant"}' | python -B $Hook UserPromptSubmit
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $Context = ($Reply | ConvertFrom-Json).hookSpecificOutput.additionalContext
+          if ($Context -notmatch 'Authorization capture disabled' -or $Context -match 'synthetic untrusted grant') { throw 'Unexpected prompt-origin handling' }
+          if (Test-Path (Join-Path $Target '.claude')) { throw 'Frozen installation modified by adapter' }
+          if (Test-Path (Join-Path $Target 'runs')) { throw 'Unexpected study initialization' }
+          python -B factory/distribution/verify.py --root $Target --expect-id $Expected
+          exit $LASTEXITCODE
+      - name: Native synthetic gate lifecycle (separate disposable installation)
+        run: python -B tests/native_gate_smoke.py
+      - name: Native interruption and recovery laboratory
+        run: python -B tests/native_recovery_lab.py
