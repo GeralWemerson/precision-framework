@@ -59,3 +59,5 @@ jobs:
           if (Test-Path (Join-Path $Target 'runs')) { throw 'Unexpected study initialization' }
           python -B factory/distribution/verify.py --root $Target --expect-id $Expected
           exit $LASTEXITCODE
+      - name: Native synthetic gate lifecycle (separate disposable installation)
+        run: python -B tests/native_gate_smoke.py
